@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <br><br>
         <label>
             Phone:
-            <input type="text" name="Phone" value="<?= htmlspecialchars($contact['Phone']) ?>" required>
+            <input type="text" name="phone" value="<?= htmlspecialchars($contact['phone']) ?>" required>
         </label>
         <br><br>
         <button type="submit">Update Contact </button>

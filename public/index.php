@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '\includes\functions.php';
+require_once __DIR__ . '\..\includes\functions.php';
 $contacts = getAllContacts();
 ?>
 <!DOCTYPE html>
@@ -26,26 +26,27 @@ $contacts = getAllContacts();
             </tr>
         </thead>
         <tbody>
-            <?php if(empty($contacts)):?>
+            <?php if (empty($contacts)): ?>
                 <tr>
                     <td colspan="5">No contacts found.</td>
                 </tr>
-                <?php else:?>
-                    <?php foreach ($contacts as $contact):?>
-                        <tr>
-                            <td><?= htmlspecialchars($contact['first_name']) ?></td>
-                            <td><?= htmlspecialchars($contact['last_name']) ?></td>
-                            <td><?= htmlspecialchars($contact['email']) ?></td>
-                            <td><?= htmlspecialchars($contact['phone']) ?></td>
-                            <td>
-                                <a href="edit.php?id=<?= $contact['id'] ?>">Edit</a> |
-                                <a href="delete.php?id=<?= $contact['id'] ?>"
-                                onclick="return confirm('Are you serious?')">Delete</a> 
-                            </td>
-                        </tr>
-                    <?php endforeach;?>
-                <?php endif;?>
+            <?php else: ?>
+                <?php foreach ($contacts as $contact): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($contact['first_name']) ?></td>
+                        <td><?= htmlspecialchars($contact['last_name']) ?></td>
+                        <td><?= htmlspecialchars($contact['email']) ?></td>
+                        <td><?= htmlspecialchars($contact['phone']) ?></td>
+                        <td>
+                            <a href="edit.php?id=<?= $contact['id'] ?>">✏ Edit</a> |
+                            <a href="delete.php?id=<?= $contact['id'] ?>"
+                                onclick="return confirm('Are you serious?')">❌ Delete</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </tbody>
     </table>
 </body>
+
 </html>

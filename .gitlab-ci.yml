@@ -1,0 +1,41 @@
+stages:
+  - prepare
+  - test
+  - quality
+  - deploy
+
+prepare:
+  stage: prepare
+  image: php:8.2
+  script:
+    - php -v
+  only:
+    - dev
+    - main
+
+test:
+  stage: test
+  image: php:8.2
+  script:
+    - find . -name "*.php" -exec php -l {} \;
+  only:
+    - dev
+    - main
+
+quality:
+  stage: quality
+  image: sonarsource/sonar-scanner-cli
+  script:
+    - sonar-scanner
+  only:
+    - dev
+    - main
+
+deploy:
+  stage: deploy
+  image: alpine
+  script:
+    - apk add --no-cache lftp
+    - lftp -c "open -u $FTP_USER,$FTP_PASS $FTP_HOST; mirror -R ./public $FTP_PATH"
+  only:
+    - main
